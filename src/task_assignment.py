@@ -10,7 +10,23 @@ def assign_task(tasks, task_id, student_name):
 
     print("Task not found!")
 
+# Set priority for a task
 
+def set_priority(tasks, task_id, priority):
+
+    valid_priorities = ["High", "Medium", "Low"]
+
+    if priority not in valid_priorities:
+        print("Invalid priority!")
+        return
+
+    for task in tasks:
+        if task["id"] == task_id:
+            task["priority"] = priority
+            print("Priority updated successfully!")
+            return
+
+    print("Task not found!")
 # Sample tasks
 tasks = [
     {"id": 1, "name": "Python Assignment",
@@ -23,5 +39,7 @@ tasks = [
 
 # Assign task 1 to Ravi
 assign_task(tasks, 1, "Ravi")
+
+set_priority(tasks, 1, "High")
 
 print(tasks)
