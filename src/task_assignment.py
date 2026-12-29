@@ -27,6 +27,26 @@ def set_priority(tasks, task_id, priority):
             return
 
     print("Task not found!")
+# View tasks assigned to a student
+
+def view_assigned_tasks(tasks, student_name):
+
+    found = False
+
+    print("\nTasks assigned to", student_name)
+
+    for task in tasks:
+        if task["assigned_to"] == student_name:
+
+            print("Task ID:", task["id"])
+            print("Task Name:", task["name"])
+            print("Priority:", task["priority"])
+            print("-------------------")
+
+            found = True
+
+    if not found:
+        print("No tasks assigned to this student!")
 # Sample tasks
 tasks = [
     {"id": 1, "name": "Python Assignment",
@@ -42,4 +62,4 @@ assign_task(tasks, 1, "Ravi")
 
 set_priority(tasks, 1, "High")
 
-print(tasks)
+view_assigned_tasks(tasks, "Ravi")
